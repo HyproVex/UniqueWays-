@@ -1,0 +1,45 @@
+*{
+    background-color: black;
+    color: white;
+    font-family: Tiny5;
+}
+body{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    min-height: 800px;
+}
+#title{
+    font-weight: bolder;
+    font-size: 3em;
+    text-shadow: 2px 2px 10px white;
+}
+
+
+.container{
+    text-align: center;
+    margin: 50px;
+    border: 1px solid white;
+    height: 100%;
+    width: 100%;
+}
+
+
+.buttons{
+    border: 1px solid white;
+}
+
+.buttons dt{
+    font-size: 1em;
+    transition: 300ms;
+    margin: 30px;
+}
+.buttons dt:hover{
+    font-size: 1.5em;
+    transition: 200ms;
+}
+
+.container_footer{
+    display: flex;
+    margin: 20px;
+}
