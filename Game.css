@@ -1,0 +1,26 @@
+*{
+    background-color: black;
+    color: white;
+    font-family: Tiny5;
+}
+body{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    min-height: 800px;
+}
+
+
+.container{
+    text-align: center;
+    margin: 50px;
+    border: 1px solid white;
+    height: 100%;
+    width: 100%;
+}
+
+.map_Container span{
+    display: inline-block;
+    text-align: center;
+    width: 1.5em;
+}
