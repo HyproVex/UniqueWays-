@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
-
-<!-- Font --> 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tiny5:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet"> 
-<link rel="stylesheet" href="Game.css">
-
+<html lang="en"> 
 <head>
+
+    <!-- Font --> 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tiny5:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet"> 
+    <link rel="stylesheet" href="Game.css">
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,13 +16,32 @@
 </head>
 <body>
 
-    <div class="container">
-        <div class="map_Container">
-            <pre id="map"></pre>
-        </div>
+    <audio controls autoplay loop src="UniqueWayMainSoundtrackV1.mp3"></audio>
+
+    <!-- Stamina Bar --> 
+    <div class="staminabar" id="staminabar">
 
     </div>
 
+    <!-- map -->
+    <div class="container">
+
+        <div class="map_Container">
+            <pre id="map"></pre>
+        </div>
+        
+    </div>
+
+    <!-- Text place -->
+    <div class="cutscene" id="cutscene">
+
+    </div>
+
+    <!-- etc -->
+    <footer>
+        <p>V.0.0.0</p>
+    </footer>
+
+    <script src="game.js"></script>
 </body>
-<script src="game.js"></script>
 </html>

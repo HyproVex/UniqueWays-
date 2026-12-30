@@ -2,6 +2,7 @@
     background-color: black;
     color: white;
     font-family: Tiny5;
+    audio { display:none;}
 }
 body{
     display: flex;
@@ -35,9 +36,19 @@ body{
     margin: 30px;
 }
 .buttons dt:hover{
-    font-size: 1.5em;
+    font-size: 1.2em;
     transition: 200ms;
+    color: yellow;
 }
+.buttons dt a{
+    text-decoration: None;
+}
+.buttons dt a:hover{
+    text-decoration: None;
+    transition: 200ms;
+    color: yellow;
+}
+
 
 .container_footer{
     display: flex;

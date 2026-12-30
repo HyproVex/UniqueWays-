@@ -2,25 +2,39 @@
     background-color: black;
     color: white;
     font-family: Tiny5;
+    audio { display:none;}
 }
 body{
     display: flex;
-    justify-content: space-around;
-    align-items: center;
+    flex-direction: column;
+    justify-content: center;
     min-height: 800px;
 }
 
 
 .container{
     text-align: center;
-    margin: 50px;
+    margin: 0px 25px 0px 25px;
     border: 1px solid white;
-    height: 100%;
-    width: 100%;
 }
+
 
 .map_Container span{
     display: inline-block;
     text-align: center;
     width: 1.5em;
+}
+
+
+.staminabar{
+    justify-content: left;
+    margin-left: 50px;
+    min-height: 2em;
+}
+
+.cutscene{
+    color: rgb(79, 214, 255);
+    text-align: center;
+    margin-top: 25px;
+    min-height: 2em;
 }
