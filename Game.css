@@ -31,8 +31,21 @@ body{
     min-height: 2em;
 }
 
+@keyframes StaminaBarEntry {
+    from {opacity: 0%;}
+    to {opacity: 100%;}
+}
+
+
+
+
 .textbox{
     text-align: center;
     margin-top: 25px;
     min-height: 2em;
+}
+
+@keyframes textBoxVanish {
+    from {opacity: 100%;}
+    to {opacity: 0%;}
 }

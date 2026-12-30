@@ -4,6 +4,23 @@ Every game is about playing as a good or a bad guy. SO. How about playing neithe
 
 < < UPDATE LOG > >
 
+[ V.0.0.0 Build 5 ]
+
+_CHANGES_
+
+- Darker scenery
+
+- StoryI
+
+- Entity
+
+- Fading animations
+
+_FIXED_
+
+- Getting out of map by playing with arrowKeys
+
+
 [ V.0.0.0 Build 4 ]
 
 _CHANGES_

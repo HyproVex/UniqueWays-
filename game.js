@@ -7,11 +7,14 @@ const textbox = document.getElementById("textbox")
 const height_map = 17
 const wide_map = 17
 
-let player_row = 8
+let player_row = 10
 let player_column = 8
 
+let entity_row = 3
+let entity_column = 8
 
-let stamina = 0 
+
+let stamina = 0
 
 
 let cinnematic = true
@@ -23,30 +26,41 @@ function draw() {
         for (let j = 0; j < wide_map; j++) {
         const span = document.createElement("span");
             if (i == player_row && j == player_column) {
-                span.textContent = "@";
+                span.textContent = "&";
                 span.style.color = "orange";
                 span.style.textShadow = "0 0 2px orange";
-            } 
+            }
+            else if (i == entity_row && j == entity_column ) {
+                span.textContent = "†";
+                span.style.color = "white";
+                span.style.textShadow = "0 0 2px white";
+            }
             else {
+
+                // vignette effect
 
                 let disRow = Math.abs(i - player_row)
                 let disCol = Math.abs(j - player_column)
 
-                if (disRow > 3 || disCol > 3) {
-                    span.textContent = "?"
-                    span.style.color = "#666"
+                if (disRow > 2 || disCol > 2) {
+                    span.textContent = ","
+                    span.style.color = "#333"
                 }
                 else {
                     span.textContent = ",";
+                    span.style.color = "#666"
                 }
 
-                if (disRow > 5 || disCol > 5) {
-                    span.textContent = "?"
-                    span.style.color = "#444"
-                }
-                if (disRow > 7 || disCol > 7) {
-                    span.textContent = "?"
+                if (disRow > 3 || disCol > 3) {
+                    span.textContent = ","
                     span.style.color = "#222"
+                }
+                if (disRow > 4 || disCol > 4) {
+                    span.textContent = ","
+                    span.style.color = "#111"
+                }
+                if (disRow > 5 || disCol > 5) {
+                    span.textContent = ""
                 }
                 
             }
@@ -67,16 +81,16 @@ addEventListener("keydown", (event) => {
         staminaReset()
     }
 
-    if (player_row > 0 && event.key === "w" || event.key === "ArrowUp") {
+    if (player_row > 0 && (event.key === "w" || event.key === "ArrowUp")) {
         player_row = player_row - 1
         staminaReset()
     }
 
-    if (player_column > 0 && event.key === "a" || event.key === "ArrowLeft") {
+    if (player_column > 0 && (event.key === "a" || event.key === "ArrowLeft")) {
         player_column = player_column - 1
         staminaReset()
     }
-    if (player_column < wide_map - 1 && event.key === "d" || event.key === "ArrowRight") {
+    if (player_column < wide_map - 1 && (event.key === "d" || event.key === "ArrowRight")) {
         player_column = player_column + 1
         staminaReset()
     }
@@ -96,7 +110,6 @@ function staminaGain() {
     }
     else {
         if (stamina < 100) {
-            StaminaBar.style.opacity = "1"
 
             stamina = stamina + 20
 
@@ -140,21 +153,29 @@ function staminaReset() {
 
 // Cutscene 1
 
-const Cut1 = ["...", "greetings", "this world seems quite", "lonely", "isn't it?"]
+const Cut1 = ["...", "child", "Oh my poor child", "It must be so difficult...", "To be all alone...", "In the middle of everything that's happening...", "Let me at least help you this way..."]
 
-const sceneOne = setInterval(cutscene1, 200)
+const sceneOne = setInterval(cutscene1, 80)
 
 let part = 0
 let step = 0
 let pause = 0
 let cin1 = false
+let LastPart = Cut1[Cut1.length - 1]
 
 function cutscene1() {
     if (cinnematic == true) {
         if (Cut1.length <= part) { // Ending the cutscene
+
+            /// stamina bar reveal
+            stamina = 80
+            StaminaBar.style.opacity = "1"
+            StaminaBar.style.animation = "StaminaBarEntry 3s linear"
+
+            /// logged first cutscene and enable player to play
             cin1 = true
             cinnematic = false
-            textbox.textContent = ""
+
             clearInterval(sceneOne)
         }
         else{
@@ -163,11 +184,17 @@ function cutscene1() {
                 textbox.style.color = "#ad0000"
             }
             else {
-                if (pause == 5) { // Next sentence updating
-                    part++
-                    step = 0
-                    pause = 0
-                    textbox.textContent = ""
+                if (pause == 20) { // Next sentence updating
+                    if (LastPart == Cut1[part]){
+                        textbox.style.animation = "textBoxVanish 3s linear forwards"
+                        part++
+                    }
+                    else{
+                        part++
+                        step = 0
+                        pause = 0
+                        textbox.textContent = ""
+                    }
                 }
                 else {
                     pause++
@@ -194,6 +221,10 @@ function Tutorial1() {
         else {
             textbox.textContent = Tut1[partT++]
             textbox.style.color = "#ffffff"
+
+            textbox.style.animation = "none"
+            textbox.offsetWidth // browser correction about animation change
+            textbox.style.animation = "textBoxVanish 3s linear forwards 7s"
         }
     }
 }   
