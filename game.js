@@ -26,8 +26,30 @@ function draw() {
                 span.textContent = "@";
                 span.style.color = "orange";
                 span.style.textShadow = "0 0 2px orange";
-            } else
-                span.textContent = ",";
+            } 
+            else {
+
+                let disRow = Math.abs(i - player_row)
+                let disCol = Math.abs(j - player_column)
+
+                if (disRow > 3 || disCol > 3) {
+                    span.textContent = "?"
+                    span.style.color = "#666"
+                }
+                else {
+                    span.textContent = ",";
+                }
+
+                if (disRow > 5 || disCol > 5) {
+                    span.textContent = "?"
+                    span.style.color = "#444"
+                }
+                if (disRow > 7 || disCol > 7) {
+                    span.textContent = "?"
+                    span.style.color = "#222"
+                }
+                
+            }
         map_G.append(span);
         }
         map_G.append("\n")
