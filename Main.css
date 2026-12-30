@@ -20,18 +20,14 @@ body{
 .container{
     text-align: center;
     margin: 50px;
-    border: 1px solid white;
     height: 100%;
     width: 100%;
 }
 
 
-.buttons{
-    border: 1px solid white;
-}
-
 .buttons dt{
     font-size: 1em;
+    min-height: 30px;
     transition: 300ms;
     margin: 30px;
 }
