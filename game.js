@@ -13,11 +13,13 @@ let player_column = 8
 let entity_row = 3
 let entity_column = 8
 
-
+let colision = false
 let stamina = 0
 
 
 let cinnematic = true
+
+let distance = 0
 
 // default map generation
 
@@ -36,6 +38,8 @@ function draw() {
                 span.style.textShadow = "0 0 2px white";
             }
             else {
+
+                map_G.style.animation = "Entry 1s linear"
 
                 // vignette effect
 
@@ -75,33 +79,36 @@ draw()
 // movement 
 
 addEventListener("keydown", (event) => {
-    if (stamina == 100 && cinnematic == false) {
-        if (player_row < wide_map - 1 && (event.key === "s" || event.key === "ArrowDown")) {
+    if (stamina == 100 && cinnematic == false ) {
+        if (player_row < height_map - 1 && Math.abs(player_row + 1 - entity_row) + Math.abs(player_column - entity_column) > 0 && (event.key === "s" || event.key === "ArrowDown")) {
         player_row = player_row + 1
         staminaReset()
-    }
+        }
 
-    if (player_row > 0 && (event.key === "w" || event.key === "ArrowUp")) {
+        if (player_row > 0 && Math.abs(player_row - 1 - entity_row) + Math.abs(player_column - entity_column) > 0 && (event.key === "w" || event.key === "ArrowUp")) {
         player_row = player_row - 1
         staminaReset()
-    }
+        }
 
-    if (player_column > 0 && (event.key === "a" || event.key === "ArrowLeft")) {
+        if (player_column > 0 && Math.abs(player_row - entity_row) + Math.abs(player_column - 1 - entity_column) > 0 && (event.key === "a" || event.key === "ArrowLeft")) {
         player_column = player_column - 1
         staminaReset()
-    }
-    if (player_column < wide_map - 1 && (event.key === "d" || event.key === "ArrowRight")) {
+        }
+        if (player_column < wide_map - 1 && Math.abs(player_row - entity_row) + Math.abs(player_column + 1 - entity_column) > 0 && (event.key === "d" || event.key === "ArrowRight")) {
         player_column = player_column + 1
         staminaReset()
-    }
+        }   
     map_G.textContent = ""
     draw()
     }
+    if ((Math.abs(player_row - entity_row) + Math.abs(player_column - entity_column) == 1) && event.key === "e") {
+        console.log("Hi")
+        } 
 })
 
 // stamina 
 
-setInterval(staminaGain , 250)
+setInterval(staminaGain , 100)
 
 function staminaGain() {
 
@@ -111,27 +118,52 @@ function staminaGain() {
     else {
         if (stamina < 100) {
 
-            stamina = stamina + 20
+            stamina = stamina + 10
 
+            if (stamina == 10){
+                StaminaBar.style.textShadow = "0px 0px 5px #ff7575"
+                StaminaBar.style.color = "#ff6868"
+                StaminaBar.textContent = "[ O____ ]"
+            }
             if (stamina == 20){
                 StaminaBar.style.textShadow = "0px 0px 5px #ff7575"
-                StaminaBar.style.color = "#ff7575"
-                StaminaBar.textContent = "[ Oo--- ]"
+                StaminaBar.style.color = "#ff7b7b"
+                StaminaBar.textContent = "[ Oo___ ]"
+            }
+            if (stamina == 30){
+                StaminaBar.style.textShadow = "0px 0px 5px #ff9393"
+                StaminaBar.style.color = "#ff8f8f"
+                StaminaBar.textContent = "[ OO___ ]"
             }
             if (stamina == 40){
                 StaminaBar.style.textShadow = "0px 0px 5px #ff9393"
-                StaminaBar.style.color = "#ff9393"
-                StaminaBar.textContent = "[ OOo-- ]"
+                StaminaBar.style.color = "#ffa3a3"
+                StaminaBar.textContent = "[ OOo__ ]"
+            }
+            if (stamina == 50){
+                StaminaBar.style.textShadow = "0px 0px 5px #ffb5b5"
+                StaminaBar.style.color = "#ffaaaa"
+                StaminaBar.textContent = "[ OOO__ ]"
             }
             if (stamina == 60){
                 StaminaBar.style.textShadow = "0px 0px 5px #ffb5b5"
                 StaminaBar.style.color = "#ffb5b5"
-                StaminaBar.textContent = "[ OOOo- ]"
+                StaminaBar.textContent = "[ OOOo_ ]"
+            }
+            if (stamina == 70){
+                StaminaBar.style.textShadow = "0px 0px 5px #ffdada"
+                StaminaBar.style.color = "#ffc4c4"
+                StaminaBar.textContent = "[ OOOO_ ]"
             }
             if (stamina == 80){
                 StaminaBar.style.textShadow = "0px 0px 5px #ffdada"
                 StaminaBar.style.color = "#ffdada"
                 StaminaBar.textContent = "[ OOOOo ]"
+            }
+            if (stamina == 90){
+                StaminaBar.style.textShadow = "0px 0px 5px #ffdada"
+                StaminaBar.style.color = "#ffe7e7"
+                StaminaBar.textContent = "[ OOOOO ]"
             }        
             if (stamina == 100){
                 StaminaBar.style.color = "white"
@@ -146,9 +178,9 @@ function staminaGain() {
 
 function staminaReset() {
     stamina = 0
-    StaminaBar.style.textShadow = "0px 0px 5px #ff6c6c"
-    StaminaBar.style.color = "#ff6c6c"
-    StaminaBar.textContent = "[ o---- ]"
+    StaminaBar.style.textShadow = "0px 0px 5px #ff5454"
+    StaminaBar.style.color = "#ff5454"
+    StaminaBar.textContent = "[ o____ ]"
 }
 
 // Cutscene 1
@@ -170,7 +202,7 @@ function cutscene1() {
             /// stamina bar reveal
             stamina = 80
             StaminaBar.style.opacity = "1"
-            StaminaBar.style.animation = "StaminaBarEntry 3s linear"
+            StaminaBar.style.animation = "Entry 3s linear"
 
             /// logged first cutscene and enable player to play
             cin1 = true
@@ -181,12 +213,12 @@ function cutscene1() {
         else{
             if (step < Cut1[part].length) { // Sentence spelling
                 textbox.textContent += Cut1[part][step++]
-                textbox.style.color = "#ad0000"
+                textbox.style.color = "#ffffff"
             }
             else {
                 if (pause == 20) { // Next sentence updating
                     if (LastPart == Cut1[part]){
-                        textbox.style.animation = "textBoxVanish 3s linear forwards"
+                        textbox.style.animation = "Vanish 3s linear forwards"
                         part++
                     }
                     else{
@@ -206,7 +238,7 @@ function cutscene1() {
 
 // Movement tutorial
 
-const Tut1 = ["Move by using [W] [A] [S] [D] or arrow keys"]
+const Tut1 = ["Move by using [W] [A] [S] [D] or arrow keys", "interact with [E]"]
 
 const TutorialScene = setInterval(Tutorial1, 12000)
 
@@ -220,11 +252,11 @@ function Tutorial1() {
         } 
         else {
             textbox.textContent = Tut1[partT++]
-            textbox.style.color = "#ffffff"
+            textbox.style.color = "yellow"
 
             textbox.style.animation = "none"
             textbox.offsetWidth // browser correction about animation change
-            textbox.style.animation = "textBoxVanish 3s linear forwards 7s"
+            textbox.style.animation = "Vanish 3s linear forwards 7s"
         }
     }
 }   

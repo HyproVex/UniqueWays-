@@ -31,7 +31,7 @@ body{
     min-height: 2em;
 }
 
-@keyframes StaminaBarEntry {
+@keyframes Entry {
     from {opacity: 0%;}
     to {opacity: 100%;}
 }
@@ -45,7 +45,7 @@ body{
     min-height: 2em;
 }
 
-@keyframes textBoxVanish {
+@keyframes Vanish {
     from {opacity: 100%;}
     to {opacity: 0%;}
 }
