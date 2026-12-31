@@ -15,7 +15,6 @@ body{
 .container{
     text-align: center;
     margin: 0px 25px 0px 25px;
-    /*border: 1px solid rgb(56, 56, 56); */
 }
 
 
@@ -31,13 +30,6 @@ body{
     min-height: 2em;
 }
 
-@keyframes Entry {
-    from {opacity: 0%;}
-    to {opacity: 100%;}
-}
-
-
-
 
 .textbox{
     text-align: center;
@@ -45,7 +37,15 @@ body{
     min-height: 2em;
 }
 
+
+/* Animations */
+
 @keyframes Vanish {
     from {opacity: 100%;}
     to {opacity: 0%;}
+}
+
+@keyframes Entry {
+    from {opacity: 0%;}
+    to {opacity: 100%;}
 }

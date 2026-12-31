@@ -1,25 +1,68 @@
+
+let BackGround_Music = document.getElementById("BackGroundMusic")
+
+////////////////////////////////////////////////////////////////////////////////////////////
+
+// Map 
+
+
 const map_G = document.getElementById("map")
-
-const StaminaBar = document.getElementById("staminabar")
-
-const textbox = document.getElementById("textbox")
 
 const height_map = 17
 const wide_map = 17
 
-let player_row = 10
-let player_column = 8
+////////////////////////////////////////////////////////////////////////////////////////////
 
-let entity_row = 3
-let entity_column = 8
+// Stamina Bar
+const StaminaBar = document.getElementById("staminabar")
 
-let colision = false
-let stamina = 0
+// Main Text box
+const textbox = document.getElementById("textbox")
+
+////////////////////////////////////////////////////////////////////////////////////////////
+
+let Player = [
+    {
+        row : 10,
+        column : 8,
+        symbol : "&",
+        color : "orange",
+        glow : "0 0 2px orange",
+        cinnematic : true,
+        visible: true,
+        stamina: 0
+    },
+] 
+
+const Obstacles = [
+    {
+        row: 3,
+        column: 8,
+        symbol: "†",
+        color: "white",
+        glow: "0 0 2px white",
+        interactable: true
+    },
+]
+
+////////////////////////////////////////////////////////////////////////////////////////////
+
+// Collision detection
 
 
-let cinnematic = true
 
-let distance = 0
+function Collision(row, column) {
+    /// if theres something from obstacles return True or False
+    return Obstacles.some( obstacle => obstacle.row == row && obstacle.column == column) /// if the row of the obstacle matches with players row == true => can't move
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////
+
+function Is_Interactable(object) {
+    return object.interactable == true
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////
 
 // default map generation
 
@@ -27,46 +70,47 @@ function draw() {
     for (let i = 0; i < height_map; i++ ) {
         for (let j = 0; j < wide_map; j++) {
         const span = document.createElement("span");
-            if (i == player_row && j == player_column) {
-                span.textContent = "&";
-                span.style.color = "orange";
-                span.style.textShadow = "0 0 2px orange";
-            }
-            else if (i == entity_row && j == entity_column ) {
-                span.textContent = "†";
-                span.style.color = "white";
-                span.style.textShadow = "0 0 2px white";
+        
+        const OB = Obstacles.find(obstacle => obstacle.row == i && obstacle.column == j)
+            
+            if ( OB != undefined) {
+                span.textContent = OB.symbol;
+                span.style.color = OB.color;
+                span.style.textShadow = OB.glow;
             }
             else {
-
-                map_G.style.animation = "Entry 1s linear"
-
-                // vignette effect
-
-                let disRow = Math.abs(i - player_row)
-                let disCol = Math.abs(j - player_column)
-
-                if (disRow > 2 || disCol > 2) {
-                    span.textContent = ","
-                    span.style.color = "#333"
+                if (i == Player[0].row && j == Player[0].column && Player[0].visible == true) {
+                    span.textContent = Player[0].symbol;
+                    span.style.color = Player[0].color;
+                    span.style.textShadow = Player[0].glow;
                 }
-                else {
-                    span.textContent = ",";
-                    span.style.color = "#666"
-                }
+                else{
+                    // vignette effect
 
-                if (disRow > 3 || disCol > 3) {
-                    span.textContent = ","
-                    span.style.color = "#222"
+                    let disRow = Math.abs(i - Player[0].row)
+                    let disCol = Math.abs(j - Player[0].column)
+
+                    if (disRow > 2 || disCol > 2) {
+                        span.textContent = ","
+                        span.style.color = "#333"
+                    }
+                    else {
+                        span.textContent = ",";
+                        span.style.color = "#666"
+                    }
+
+                    if (disRow > 3 || disCol > 3) {
+                        span.textContent = ","
+                        span.style.color = "#222"
+                    }
+                    if (disRow > 4 || disCol > 4) {
+                        span.textContent = ","
+                        span.style.color = "#111"
+                    }
+                    if (disRow > 5 || disCol > 5) {
+                        span.textContent = ""
+                    }
                 }
-                if (disRow > 4 || disCol > 4) {
-                    span.textContent = ","
-                    span.style.color = "#111"
-                }
-                if (disRow > 5 || disCol > 5) {
-                    span.textContent = ""
-                }
-                
             }
         map_G.append(span);
         }
@@ -74,39 +118,66 @@ function draw() {
     }
 }
 draw()
+map_G.style.animation = "Entry 1s linear"
 
+////////////////////////////////////////////////////////////////////////////////////////////
 
 // movement 
 
 addEventListener("keydown", (event) => {
-    if (stamina == 100 && cinnematic == false ) {
-        if (player_row < height_map - 1 && Math.abs(player_row + 1 - entity_row) + Math.abs(player_column - entity_column) > 0 && (event.key === "s" || event.key === "ArrowDown")) {
-        player_row = player_row + 1
+    if (Player[0].stamina == 100 && Player[0].cinnematic == false ) {
+        if (Player[0].row < height_map - 1 && !Collision(Player[0].row + 1, Player[0].column) && (event.key === "s" || event.key === "ArrowDown")) {
+        Player[0].row++
         staminaReset()
         }
 
-        if (player_row > 0 && Math.abs(player_row - 1 - entity_row) + Math.abs(player_column - entity_column) > 0 && (event.key === "w" || event.key === "ArrowUp")) {
-        player_row = player_row - 1
+        if (Player[0].row > 0 && !Collision(Player[0].row - 1, Player[0].column) && (event.key === "w" || event.key === "ArrowUp")) {
+        Player[0].row--
         staminaReset()
         }
 
-        if (player_column > 0 && Math.abs(player_row - entity_row) + Math.abs(player_column - 1 - entity_column) > 0 && (event.key === "a" || event.key === "ArrowLeft")) {
-        player_column = player_column - 1
+        if (Player[0].column > 0 && !Collision(Player[0].row, Player[0].column - 1) && (event.key === "a" || event.key === "ArrowLeft")) {
+        Player[0].column--
         staminaReset()
         }
-        if (player_column < wide_map - 1 && Math.abs(player_row - entity_row) + Math.abs(player_column + 1 - entity_column) > 0 && (event.key === "d" || event.key === "ArrowRight")) {
-        player_column = player_column + 1
+        if (Player[0].column < wide_map - 1 && !Collision(Player[0].row, Player[0].column + 1) && (event.key === "d" || event.key === "ArrowRight")) {
+        Player[0].column++
         staminaReset()
         }   
     map_G.textContent = ""
     draw()
     }
-    if ((Math.abs(player_row - entity_row) + Math.abs(player_column - entity_column) == 1) && event.key === "e") {
-        console.log("Hi")
-        } 
+    
+    // finds the closest interactable object and checks if it's interactable
+    const IP /* Interactable Prop */ = Obstacles.find(prop => Is_Interactable(prop) == true && (Math.abs(Player[0].row - prop.row) + Math.abs(Player[0].column - prop.column) == 1))
+
+    if ( IP != undefined && Player[0].cinnematic == false ) {
+
+        textbox.textContent = "[E]"
+        textbox.style.color = "yellow"
+
+        textbox.style.animation = "none"
+        clearInterval(TutorialScene)
+
+        if (event.key === "e") {
+
+            PrologueCutscene(IP)
+
+            textbox.textContent = ""
+        }
+    }
+    else{
+        
+        // if player leaves the interactable zone, erase the [E]
+        if (textbox.textContent == "[E]"){
+            textbox.textContent = ""
+        }
+    } 
 })
 
-// stamina 
+////////////////////////////////////////////////////////////////////////////////////////////
+
+// STAMINA
 
 setInterval(staminaGain , 100)
 
@@ -116,56 +187,56 @@ function staminaGain() {
         StaminaBar.style.opacity = "0"
     }
     else {
-        if (stamina < 100) {
+        if (Player[0].stamina < 100) {
 
-            stamina = stamina + 10
+            Player[0].stamina = Player[0].stamina + 10
 
-            if (stamina == 10){
+            if (Player[0].stamina == 10){
                 StaminaBar.style.textShadow = "0px 0px 5px #ff7575"
                 StaminaBar.style.color = "#ff6868"
                 StaminaBar.textContent = "[ O____ ]"
             }
-            if (stamina == 20){
+            if (Player[0].stamina == 20){
                 StaminaBar.style.textShadow = "0px 0px 5px #ff7575"
                 StaminaBar.style.color = "#ff7b7b"
                 StaminaBar.textContent = "[ Oo___ ]"
             }
-            if (stamina == 30){
+            if (Player[0].stamina == 30){
                 StaminaBar.style.textShadow = "0px 0px 5px #ff9393"
                 StaminaBar.style.color = "#ff8f8f"
                 StaminaBar.textContent = "[ OO___ ]"
             }
-            if (stamina == 40){
+            if (Player[0].stamina == 40){
                 StaminaBar.style.textShadow = "0px 0px 5px #ff9393"
                 StaminaBar.style.color = "#ffa3a3"
                 StaminaBar.textContent = "[ OOo__ ]"
             }
-            if (stamina == 50){
+            if (Player[0].stamina == 50){
                 StaminaBar.style.textShadow = "0px 0px 5px #ffb5b5"
                 StaminaBar.style.color = "#ffaaaa"
                 StaminaBar.textContent = "[ OOO__ ]"
             }
-            if (stamina == 60){
+            if (Player[0].stamina == 60){
                 StaminaBar.style.textShadow = "0px 0px 5px #ffb5b5"
                 StaminaBar.style.color = "#ffb5b5"
                 StaminaBar.textContent = "[ OOOo_ ]"
             }
-            if (stamina == 70){
+            if (Player[0].stamina == 70){
                 StaminaBar.style.textShadow = "0px 0px 5px #ffdada"
                 StaminaBar.style.color = "#ffc4c4"
                 StaminaBar.textContent = "[ OOOO_ ]"
             }
-            if (stamina == 80){
+            if (Player[0].stamina == 80){
                 StaminaBar.style.textShadow = "0px 0px 5px #ffdada"
                 StaminaBar.style.color = "#ffdada"
                 StaminaBar.textContent = "[ OOOOo ]"
             }
-            if (stamina == 90){
+            if (Player[0].stamina == 90){
                 StaminaBar.style.textShadow = "0px 0px 5px #ffdada"
                 StaminaBar.style.color = "#ffe7e7"
                 StaminaBar.textContent = "[ OOOOO ]"
             }        
-            if (stamina == 100){
+            if (Player[0].stamina == 100){
                 StaminaBar.style.color = "white"
                 StaminaBar.style.textShadow = "0px 0px 5px white"
                 StaminaBar.textContent = "[ READY ]"
@@ -177,15 +248,30 @@ function staminaGain() {
     /// stamina Reset
 
 function staminaReset() {
-    stamina = 0
+    Player[0].stamina = 0
     StaminaBar.style.textShadow = "0px 0px 5px #ff5454"
     StaminaBar.style.color = "#ff5454"
     StaminaBar.textContent = "[ o____ ]"
 }
 
+////////////////////////////////////////////////////////////////////////////////////////////
+    
 // Cutscene 1
 
-const Cut1 = ["...", "child", "Oh my poor child", "It must be so difficult...", "To be all alone...", "In the middle of everything that's happening...", "Let me at least help you this way..."]
+
+
+/// Cutscene 1 text
+const Cut1 = [
+            "...",
+            "child",
+            "Oh my poor child",
+            "It must be so difficult...",
+            "To be all alone...",
+            "In the middle of everything that's happening...",
+            "Let me at least help you this way..."
+            ]
+            
+            
 
 const sceneOne = setInterval(cutscene1, 80)
 
@@ -195,18 +281,21 @@ let pause = 0
 let cin1 = false
 let LastPart = Cut1[Cut1.length - 1]
 
+
+
+/// Main cutscene1 Function
 function cutscene1() {
-    if (cinnematic == true) {
+    if (Player[0].cinnematic == true) {
         if (Cut1.length <= part) { // Ending the cutscene
 
             /// stamina bar reveal
-            stamina = 80
+            Player[0].stamina = 80
             StaminaBar.style.opacity = "1"
             StaminaBar.style.animation = "Entry 3s linear"
 
             /// logged first cutscene and enable player to play
             cin1 = true
-            cinnematic = false
+            Player[0].cinnematic = false
 
             clearInterval(sceneOne)
         }
@@ -238,7 +327,10 @@ function cutscene1() {
 
 // Movement tutorial
 
-const Tut1 = ["Move by using [W] [A] [S] [D] or arrow keys", "interact with [E]"]
+/// Tutorial1 text
+const Tut1 = [
+            "Move by using [W] [A] [S] [D] or arrow keys"
+            ]
 
 const TutorialScene = setInterval(Tutorial1, 12000)
 
@@ -260,3 +352,28 @@ function Tutorial1() {
         }
     }
 }   
+
+
+function PrologueCutscene(interactable) {
+
+    Player[0].cinnematic = true
+
+    BackGround_Music.pause()
+
+    const interactable_index = Obstacles.indexOf(interactable)
+    Obstacles.splice(interactable_index, 1)
+
+    map_G.textContent = ""
+    draw()
+
+    setTimeout(() => {
+        Player[0].visible = false,
+        map_G.textContent = "",
+        draw()
+    }, 2000)
+
+    setTimeout(() => {
+        map_G.textContent = "",
+        StaminaBar.style.display = "none"
+    }, 5000)
+}

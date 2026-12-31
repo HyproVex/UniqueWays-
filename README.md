@@ -4,6 +4,22 @@ Every game is about playing as a good or a bad guy. SO. How about playing neithe
 
 < < UPDATE LOG > >
 
+[ V.0.0.0 ALPHA 1b ]
+
+_CHANGES_
+
+- Reworked Collision System
+
+- Reworked Spawn System
+
+- movement code optimalization 
+
+- Overall global Array Recode
+
+- Reworked Interactable System 
+
+- Added Prologue Cutscene
+
 [ V.0.0.0 ALPHA 1 ]
 
 _CHANGES_
